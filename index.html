@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODO</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1 class="app-title">TODO</h1>
+      <button class="theme-toggle" id="themeToggle" aria-label="테마 전환">
+        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="input-card">
+      <div class="input-wrapper">
+        <button class="toggle-all" id="toggleAll" aria-label="모두 완료/미완료">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+        <input
+          type="text"
+          id="newTodoInput"
+          class="new-todo-input"
+          placeholder="할 일을 입력하세요..."
+          maxlength="200"
+          autocomplete="off"
+        />
+        <button class="add-btn" id="addBtn" aria-label="추가">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="todo-card" id="todoCard">
+      <ul class="todo-list" id="todoList">
+        <!-- 할일 항목들이 여기에 렌더링됩니다 -->
+      </ul>
+
+      <div class="empty-state" id="emptyState">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+        </svg>
+        <p id="emptyMessage">할 일을 추가해 보세요!</p>
+      </div>
+
+      <footer class="todo-footer" id="todoFooter">
+        <span class="items-left" id="itemsLeft">0개 남음</span>
+        <div class="filter-group" role="group" aria-label="필터">
+          <button class="filter-btn active" data-filter="all">전체</button>
+          <button class="filter-btn" data-filter="active">미완료</button>
+          <button class="filter-btn" data-filter="completed">완료</button>
+        </div>
+        <button class="clear-completed" id="clearCompleted">완료 삭제</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 수정 모달 -->
+  <div class="modal-overlay" id="editModal" role="dialog" aria-modal="true" aria-label="할 일 수정">
+    <div class="modal">
+      <h2 class="modal-title">할 일 수정</h2>
+      <input type="text" id="editInput" class="edit-input" maxlength="200" autocomplete="off" />
+      <div class="modal-actions">
+        <button class="modal-btn cancel" id="editCancel">취소</button>
+        <button class="modal-btn confirm" id="editConfirm">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 삭제 확인 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
